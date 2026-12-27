@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset="utf-8"><title>sprites</title>
+<style>body{margin:0;background:#3a4560}canvas{image-rendering:pixelated;display:block}</style>
+<script type="module">
+// 全スプライトの一覧（開発時の目視確認用） ?set=hen|live|reef&s=倍率
+import { henSheet, chickSheet } from '../src/sprites/hen.js';
+import { fanSheet, idolSheet } from '../src/sprites/live.js';
+import { jellySheet, kelpSheet, fishSheet } from '../src/sprites/reef.js';
+const q = new URLSearchParams(location.search), s = +(q.get('s') || 2);
+const t0 = performance.now();
+const sheets = { hen: [henSheet, chickSheet], live: [fanSheet, idolSheet], reef: [jellySheet, kelpSheet, fishSheet] }[q.get('set') || 'hen'].map((f) => f());
+console.log('build ms', Math.round(performance.now() - t0));
+for (const sh of sheets) for (const v of sh.frames) for (const n in v) {
+  const c = document.createElement('canvas'), f = v[n];
+  c.width = f[0].r.width * f.length; c.height = f[0].r.height; c.style.width = c.width * s + 'px';
+  const x = c.getContext('2d');
+  f.forEach((g, i) => { x.drawImage(g.r, i * g.r.width, 0); for (const [a, b] of g.tag?.sticks || []) { x.strokeStyle = '#8ff'; x.beginPath(); x.moveTo(i * g.r.width + g.r.ox + a[0], g.r.oy + a[1]); x.lineTo(i * g.r.width + g.r.ox + b[0], g.r.oy + b[1]); x.stroke(); } });
+  document.body.append(c);
+}
+window.ready = true;
+</script>

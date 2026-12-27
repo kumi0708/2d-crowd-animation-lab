@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D Crowd Animation Lab</title>
+<meta name="description" content="Random start frames, speed spread and waves: make a crowd of identical 2D sprites feel alive. Procedural pixel art in plain JavaScript.">
+<meta property="og:title" content="2D Crowd Animation Lab">
+<meta property="og:image" content="https://kumi0708.github.io/2d-crowd-animation-lab/docs/images/scene-farm.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🐔</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<header>
+  <div>
+    <h1 data-t="title"></h1>
+    <p data-t="subtitle"></p>
+  </div>
+  <nav>
+    <a id="readme" data-t="readme" target="_blank" rel="noopener"></a>
+    <button id="lang" class="chip" data-t="lang" type="button"></button>
+  </nav>
+</header>
+<main>
+  <div class="stage"><canvas id="view"></canvas><div class="spinner">Now drawing…</div></div>
+  <div class="group"><div id="modes" class="modes"></div></div>
+  <canvas id="meters"></canvas>
+  <div class="row">
+    <div class="group"><h2 data-t="sceneHead"></h2><div id="scenes" class="chips"></div></div>
+    <div class="group"><h2 data-t="viewHead"></h2><div id="actions" class="chips"></div></div>
+  </div>
+  <div class="row">
+    <div class="group"><h2 data-t="numHead"></h2>
+      <div class="sliders">
+        <label><span data-t="spread"></span><input id="spread" type="range" min="0" max="0.3" step="0.01"><output id="spread-v"></output></label>
+        <label><span data-t="wavePx"></span><input id="wave" type="range" min="60" max="480" step="4"><output id="wave-v"></output></label>
+      </div>
+    </div>
+    <div class="group"><h2 data-t="pitHead"></h2><div id="pitfalls" class="chips"></div></div>
+  </div>
+  <div class="group" id="motion-group"><h2 data-t="walkHead"></h2><div id="motions" class="chips"></div></div>
+  <section class="info"><h3 id="info-name"></h3><p id="info-desc"></p><ul id="info-spec"></ul></section>
+  <p class="keys" data-t="keys"></p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
